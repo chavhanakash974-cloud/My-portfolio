@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /* Poore page ka design */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f2f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      margin: 0;
+    }
+
+    /* Profile Card aur Form ka box design */
+    .box {
+      background-color: white;
+      width: 100%;
+      max-width: 350px;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    /* Profile Photo */
+    .card img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #007bff;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      margin: 10px 0 5px;
+      color: #333;
+    }
+
+    p {
+      color: #666;
+      margin-bottom: 15px;
+    }
+
+    /* Input boxes */
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    /* Buttons */
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 15px;
+      cursor: pointer;
+      width: 96%;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Profile Card -->
+  <div class="box card">
+    <img src="https://placeholder.com" alt="Akash Photo">
+    <h2>Akash Chavhan</h2>
+    <p id="role">Frontend Web Developer</p>
+    <button onclick="hireAlert()">Hire Me</button>
+  </div>
+
+  <!-- Contact Form -->
+  <div class="box">
+    <h2>Contact Me</h2>
+    <form onsubmit="return checkForm()">
+      <input type="text" id="userName" placeholder="Enter Your Name">
+      <input type="email" id="userEmail" placeholder="Enter Your Email">
+      <button type="submit">Send Message</button>
+    </form>
+    <p id="statusMessage"></p>
+  </div>
+
+  <script>
+    function hireAlert() {
+      document.getElementById("role").innerHTML = "Available for Internship!";
+      document.getElementById("role").style.color = "green";
+      document.getElementById("role").style.fontWeight = "bold";
+    }
+
+    function checkForm() {
+      let name = document.getElementById("userName").value;
+      let email = document.getElementById("userEmail").value;
+
+      if (name === "" || email === "") {
+        alert("Kripya Name aur Email dono bharein!");
+        return false;
+      }
+
+      document.getElementById("statusMessage").innerHTML = "Thank you " + name + "! Message mil gaya hai.";
+      document.getElementById("statusMessage").style.color = "green";
+      return false;
+    }
+  </script>
+
+</body>
+</html>
