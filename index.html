@@ -172,7 +172,7 @@
     }
 
     // Form validation function
-    function checkForm() {
+        function checkForm() {
       let name = document.getElementById("userName").value;
       let email = document.getElementById("userEmail").value;
 
@@ -181,10 +181,16 @@
         return false;
       }
 
-      document.getElementById("statusMessage").innerHTML = "Thank you " + name + "! Message mil gaya hai.";
-      document.getElementById("statusMessage").style.color = "green";
+      // Apna WhatsApp number yahan dalein (91 ke sath, bina + ya space ke)
+      let myPhoneNumber = "919309980179"; 
+      
+      let message = "Hello Akash! Mera naam " + name + " hai (" + email + "). Maine aapka portfolio dekha.";
+      let whatsappURL = "https://wa.me" + myPhoneNumber + "?text=" + encodeURIComponent(message);
+
+      window.open(whatsappURL, "_blank");
       return false;
     }
+
   </script>
 
 </body>
