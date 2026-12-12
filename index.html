@@ -2,8 +2,8 @@
 <html>
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akash Chavhan - Web Developer</title>
   <style>
-    /* Poore page ka design */
     body {
       font-family: Arial, sans-serif;
       background-color: #f0f2f5;
@@ -14,22 +14,21 @@
       margin: 0;
     }
 
-    /* Profile Card aur Form ka box design */
     .box {
       background-color: white;
       width: 100%;
-      max-width: 350px;
+      max-width: 380px;
       padding: 20px;
       border-radius: 12px;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       text-align: center;
+      box-sizing: border-box;
     }
 
-    /* Profile Photo */
     .card img {
-      width: 100px;
-      height: 100px;
+      width: 110px;
+      height: 110px;
       border-radius: 50%;
       object-fit: cover;
       border: 3px solid #007bff;
@@ -37,26 +36,60 @@
     }
 
     h2 {
-      margin: 10px 0 5px;
-      color: #333;
+      margin: 8px 0;
+      color: #222;
+    }
+
+    h3 {
+      margin-top: 0;
+      color: #007bff;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 8px;
     }
 
     p {
-      color: #666;
-      margin-bottom: 15px;
+      color: #555;
+      margin: 6px 0;
     }
 
-    /* Input boxes */
+    /* Skills Badges */
+    .skills-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .skill-badge {
+      background-color: #e7f1ff;
+      color: #007bff;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    /* Project Item */
+    .project-item {
+      background: #f8f9fa;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      text-align: left;
+      border-left: 4px solid #007bff;
+    }
+
     input {
-      width: 90%;
+      width: 100%;
       padding: 10px;
       margin: 8px 0;
       border: 1px solid #ccc;
       border-radius: 6px;
       font-size: 14px;
+      box-sizing: border-box;
     }
 
-    /* Buttons */
     button {
       background-color: #007bff;
       color: white;
@@ -65,7 +98,7 @@
       border-radius: 6px;
       font-size: 15px;
       cursor: pointer;
-      width: 96%;
+      width: 100%;
       margin-top: 10px;
     }
 
@@ -76,18 +109,44 @@
 </head>
 <body>
 
-  <!-- Profile Card -->
+  <!-- 1. Profile Card -->
   <div class="box card">
     <img src="IMG-20261109-WA0019.jpg" alt="Akash Photo">
-    
     <h2>Akash Chavhan</h2>
     <p id="role">Frontend Web Developer</p>
+    <p style="font-size: 13px;">Mumbai, Maharashtra</p>
     <button onclick="hireAlert()">Hire Me</button>
   </div>
 
-  <!-- Contact Form -->
+  <!-- 2. Education Section -->
   <div class="box">
-    <h2>Contact Me</h2>
+    <h3>Education</h3>
+    <p><strong>B.Sc. in Computer Science (2nd Year)</strong></p>
+    <p style="font-size: 14px;">University of Mumbai (IDOL)</p>
+  </div>
+
+  <!-- 3. Skills Section (JavaScript se load hoga) -->
+  <div class="box">
+    <h3>My Skills</h3>
+    <div class="skills-container" id="skillsBox"></div>
+  </div>
+
+  <!-- 4. Projects Section -->
+  <div class="box">
+    <h3>My Projects</h3>
+    <div class="project-item">
+      <strong>1. Personal Portfolio Website</strong>
+      <p style="font-size: 13px;">HTML, CSS aur JavaScript se banayi gayi responsive website.</p>
+    </div>
+    <div class="project-item">
+      <strong>2. Interactive Contact Form</strong>
+      <p style="font-size: 13px;">JavaScript form validation ke sath live message system.</p>
+    </div>
+  </div>
+
+  <!-- 5. Contact Form -->
+  <div class="box">
+    <h3>Contact Me</h3>
     <form onsubmit="return checkForm()">
       <input type="text" id="userName" placeholder="Enter Your Name">
       <input type="email" id="userEmail" placeholder="Enter Your Email">
@@ -97,12 +156,22 @@
   </div>
 
   <script>
+    // Skills ko JavaScript Array se dikhana
+    let mySkills = ["HTML5", "CSS3", "JavaScript", "Git & GitHub", "Responsive Design"];
+    let skillsHTML = "";
+    for (let i = 0; i < mySkills.length; i++) {
+      skillsHTML += '<span class="skill-badge">' + mySkills[i] + '</span>';
+    }
+    document.getElementById("skillsBox").innerHTML = skillsHTML;
+
+    // Hire Me button function
     function hireAlert() {
-      document.getElementById("role").innerHTML = "Available for Internship!";
+      document.getElementById("role").innerHTML = "Available for Web Dev Internship!";
       document.getElementById("role").style.color = "green";
       document.getElementById("role").style.fontWeight = "bold";
     }
 
+    // Form validation function
     function checkForm() {
       let name = document.getElementById("userName").value;
       let email = document.getElementById("userEmail").value;
